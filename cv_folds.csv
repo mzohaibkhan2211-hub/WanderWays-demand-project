@@ -1,0 +1,21 @@
+model,fold,MAE
+Flat mean (last 28 days),1,5.718
+Flat mean (last 28 days),2,7.531
+Flat mean (last 28 days),3,8.413
+Flat mean (last 28 days),4,8.083
+"Seasonal naive (same weekday, 2 wks ago)",1,6.594
+"Seasonal naive (same weekday, 2 wks ago)",2,8.833
+"Seasonal naive (same weekday, 2 wks ago)",3,9.611
+"Seasonal naive (same weekday, 2 wks ago)",4,9.856
+Weekday average (last 4 same weekdays),1,5.744
+Weekday average (last 4 same weekdays),2,7.042
+Weekday average (last 4 same weekdays),3,7.504
+Weekday average (last 4 same weekdays),4,8.343
+HistGradientBoosting (default),1,5.084
+HistGradientBoosting (default),2,6.067
+HistGradientBoosting (default),3,6.998
+HistGradientBoosting (default),4,7.176
+HistGradientBoosting (tuned),1,4.553
+HistGradientBoosting (tuned),2,5.86
+HistGradientBoosting (tuned),3,6.398
+HistGradientBoosting (tuned),4,6.631
