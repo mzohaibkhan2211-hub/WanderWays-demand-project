@@ -1,0 +1,16 @@
+package,model,MAE,RMSE,MAPE_%,WAPE_%
+Beach Getaway,Flat mean (last 28 days),8.488,10.277,43.454,33.301
+Beach Getaway,"Seasonal naive (same weekday, 2 wks ago)",8.033,9.896,38.023,31.517
+Beach Getaway,Weekday average (last 4 same weekdays),7.403,9.184,36.532,29.043
+Beach Getaway,HistGradientBoosting (default),6.162,7.562,29.133,24.176
+Beach Getaway,HistGradientBoosting (tuned),5.875,7.533,28.337,23.049
+City Culture Tour,Flat mean (last 28 days),6.837,8.502,18.716,17.283
+City Culture Tour,"Seasonal naive (same weekday, 2 wks ago)",9.278,11.253,25.041,23.455
+City Culture Tour,Weekday average (last 4 same weekdays),7.206,8.763,19.642,18.216
+City Culture Tour,HistGradientBoosting (default),6.716,8.624,17.622,16.98
+City Culture Tour,HistGradientBoosting (tuned),6.814,8.661,17.481,17.226
+Northern Trek,Flat mean (last 28 days),6.551,7.766,67.284,46.096
+Northern Trek,"Seasonal naive (same weekday, 2 wks ago)",5.744,7.34,55.097,40.422
+Northern Trek,Weekday average (last 4 same weekdays),6.289,7.676,62.284,44.253
+Northern Trek,HistGradientBoosting (default),3.944,4.942,36.945,27.75
+Northern Trek,HistGradientBoosting (tuned),3.739,4.673,37.814,26.308

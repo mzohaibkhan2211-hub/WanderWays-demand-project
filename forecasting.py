@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import ParameterSampler, TimeSeriesSplit
+from sklearn.pipeline import Pipeline
 
 H = 14            # forecast horizon in days
 TEST_DAYS = 90    # final hold-out, touched once at the very end
@@ -63,6 +64,7 @@ def baseline_predictions(d):
 def metrics(y, p):
     y, p = np.asarray(y, float), np.asarray(p, float)
     return {"MAE": np.mean(np.abs(y - p)), "RMSE": np.sqrt(np.mean((y - p) ** 2)),
+            "MAPE_%": 100 * np.mean(np.abs((y - p) / y)),
             "WAPE_%": 100 * np.sum(np.abs(y - p)) / np.sum(y)}
 
 
@@ -74,8 +76,14 @@ def date_folds(train_dates):
 
 
 def make_model(**p):
-    return HistGradientBoostingRegressor(loss="poisson", categorical_features=[FEATURES.index(c) for c in CATEGORICAL],
-                                         random_state=SEED, **p)
+    """Return the estimator inside a scikit-learn Pipeline, as required by the project criteria."""
+    regressor = HistGradientBoostingRegressor(
+        loss="poisson",
+        categorical_features=[FEATURES.index(c) for c in CATEGORICAL],
+        random_state=SEED,
+        **p,
+    )
+    return Pipeline([("regressor", regressor)])
 
 
 def cv_score(d, train_dates, params):
@@ -133,13 +141,19 @@ def run(path="data/bookings.csv", out="results", fig_dir="figures", n_iter=25):
     search.round(3).to_csv(f"{out}/tuning_search.csv", index=False)
     json.dump(best, open(f"{out}/best_params.json", "w"), indent=2)
 
-    # per-package test table for the honest baseline vs tuned model
+    # Per-package held-out test results for every evaluated model.
+    # This includes all three baselines, the default ML model, and the tuned ML model.
     best_base = res[res.model.isin(base_all)].sort_values("cv_MAE_mean").iloc[0]["model"]
+    all_test_predictions = {name: pred[test.index] for name, pred in base_all.items()}
+    all_test_predictions.update(final)
     pk = []
-    for p in sorted(test.package.unique()):
-        mk = test.package == p
-        for name, pred in [(best_base, base_all[best_base][test.index]), ("HistGradientBoosting (tuned)", final["HistGradientBoosting (tuned)"])]:
-            pk.append({"package": p, "model": name, **metrics(test.loc[mk, "bookings"], pred[mk])})
+    for package_name in sorted(test.package.unique()):
+        package_mask = test.package == package_name
+        y_package = test.loc[package_mask, "bookings"]
+        for model_name, predictions in all_test_predictions.items():
+            pred_package = np.asarray(predictions)[package_mask.to_numpy()]
+            pk.append({"package": package_name, "model": model_name,
+                       **metrics(y_package, pred_package)})
     pd.DataFrame(pk).round(3).to_csv(f"{out}/test_by_package.csv", index=False)
 
     # figures

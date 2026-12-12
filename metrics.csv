@@ -1,0 +1,6 @@
+model,cv_MAE_mean,cv_MAE_std,test_MAE,test_RMSE,test_MAPE_%,test_WAPE_%
+Flat mean (last 28 days),7.436,1.041,7.292,8.911,43.152,27.601
+"Seasonal naive (same weekday, 2 wks ago)",8.724,1.286,7.685,9.634,39.387,29.09
+Weekday average (last 4 same weekdays),7.158,0.94,6.966,8.565,39.486,26.367
+HistGradientBoosting (default),6.277,0.836,5.607,7.211,27.9,21.225
+HistGradientBoosting (tuned),5.87,0.786,5.476,7.156,27.877,20.727
